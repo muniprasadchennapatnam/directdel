@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+
+import API from "../api";
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 
@@ -18,8 +19,8 @@ const FarmerDashboard = () => {
     const fetchData = async () => {
       try {
         const [prodRes, ordRes] = await Promise.all([
-          axios.get('/api/products/farmer/my-products'),
-          axios.get('/api/orders/farmer-orders')
+          API.get('/api/products/farmer/my-products'),
+          API.get('/api/orders/farmer-orders')
         ]);
         setProducts(prodRes.data);
         setOrders(ordRes.data);
@@ -35,7 +36,7 @@ const FarmerDashboard = () => {
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this product?')) return;
     try {
-      await axios.delete(`/api/products/${id}`);
+      await API.delete(`/api/products/${id}`);
       setProducts(prev => prev.filter(p => p._id !== id));
       toast.success('Product deleted');
     } catch {
@@ -45,7 +46,7 @@ const FarmerDashboard = () => {
 
   const updateOrderStatus = async (orderId, status) => {
     try {
-      await axios.put(`/api/orders/${orderId}/status`, { status });
+      await API.put(`/api/orders/${orderId}/status`, { status });
       setOrders(prev => prev.map(o => o._id === orderId ? { ...o, status } : o));
       toast.success('Order status updated');
     } catch {

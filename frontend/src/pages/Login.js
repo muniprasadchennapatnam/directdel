@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+
+import API from "../api";
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 
@@ -17,7 +18,7 @@ const Login = () => {
     if (!form.email || !form.password) { toast.error('Please fill all fields'); return; }
     setLoading(true);
     try {
-      const res = await axios.post('/api/auth/login', form);
+      const res = await API.post('/api/auth/login', form);
       login(res.data.token, res.data.user);
       toast.success(`Welcome back, ${res.data.user.name}!`);
       navigate(res.data.user.role === 'farmer' ? '/farmer/dashboard' : '/marketplace');

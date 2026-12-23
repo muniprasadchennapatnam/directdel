@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
 
+import API from "../api";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -10,8 +10,8 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      axios.get('/api/auth/me')
+      API.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+      API.get('/api/auth/me')
         .then(res => setUser(res.data.user))
         .catch(() => { logout(); })
         .finally(() => setLoading(false));
@@ -22,14 +22,14 @@ export const AuthProvider = ({ children }) => {
 
   const login = (tokenVal, userData) => {
     localStorage.setItem('token', tokenVal);
-    axios.defaults.headers.common['Authorization'] = `Bearer ${tokenVal}`;
+    API.defaults.headers.common['Authorization'] = `Bearer ${tokenVal}`;
     setToken(tokenVal);
     setUser(userData);
   };
 
   const logout = () => {
     localStorage.removeItem('token');
-    delete axios.defaults.headers.common['Authorization'];
+    delete API.defaults.headers.common['Authorization'];
     setToken(null);
     setUser(null);
   };

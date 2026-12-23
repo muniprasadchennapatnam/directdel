@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+
+import API from "../api";
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 
@@ -34,7 +35,7 @@ const VerifyOTP = () => {
     if (otpStr.length < 6) { toast.error('Please enter the complete 6-digit OTP'); return; }
     setLoading(true);
     try {
-      const res = await axios.post('/api/auth/verify-otp', { userId, otp: otpStr });
+      const res = await API.post('/api/auth/verify-otp', { userId, otp: otpStr });
       login(res.data.token, res.data.user);
       toast.success('Account verified! Welcome to FarmConnect 🎉');
       navigate(res.data.user.role === 'farmer' ? '/farmer/dashboard' : '/marketplace');
@@ -47,7 +48,7 @@ const VerifyOTP = () => {
 
   const handleResend = async () => {
     try {
-      const res = await axios.post('/api/auth/resend-otp', { userId });
+      const res = await API.post('/api/auth/resend-otp', { userId });
       toast.success('New OTP sent!');
     } catch {
       toast.error('Failed to resend OTP');

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import axios from 'axios';
+import API from "../api";
 import toast from 'react-hot-toast';
 
 const CATEGORIES = ['vegetables', 'fruits', 'grains', 'dairy', 'spices', 'other'];
@@ -20,7 +20,7 @@ const AddProduct = () => {
 
   useEffect(() => {
     if (isEditing) {
-      axios.get(`/api/products/${id}`)
+      API.get(`/api/products/${id}`)
         .then(res => {
           const p = res.data;
           setForm({ title: p.title, description: p.description, category: p.category, price: p.price, unit: p.unit, quantity: p.quantity, location: p.location || '' });
@@ -51,10 +51,10 @@ const AddProduct = () => {
 
     try {
       if (isEditing) {
-        await axios.put(`/api/products/${id}`, data);
+        await API.put(`/api/products/${id}`, data);
         toast.success('Product updated successfully!');
       } else {
-        await axios.post('/api/products', data);
+        await API.post('/api/products', data);
         toast.success('Product listed successfully! 🌾');
       }
       navigate('/farmer/dashboard');

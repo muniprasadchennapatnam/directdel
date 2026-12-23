@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+
+import API from "../api";
 
 const CATEGORIES = ['all', 'vegetables', 'fruits', 'grains', 'dairy', 'spices', 'other'];
 const CAT_ICONS = { vegetables: '🥬', fruits: '🍎', grains: '🌾', dairy: '🥛', spices: '🌶️', other: '📦', all: '🛒' };
@@ -20,7 +21,7 @@ const Marketplace = () => {
       const params = { page, limit: 12 };
       if (category !== 'all') params.category = category;
       if (search) params.search = search;
-      const res = await axios.get('/api/products', { params });
+      const res = await API.get('/api/products', { params });
       setProducts(res.data.products);
       setTotal(res.data.total);
     } catch (err) {

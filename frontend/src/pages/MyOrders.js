@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+
+import API from "../api";
 import toast from 'react-hot-toast';
 
 const STATUS_STEPS = ['pending', 'confirmed', 'shipped', 'delivered'];
@@ -10,7 +11,7 @@ const MyOrders = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('/api/orders/my-orders')
+    API.get('/api/orders/my-orders')
       .then(res => setOrders(res.data))
       .catch(() => toast.error('Failed to load orders'))
       .finally(() => setLoading(false));
@@ -19,7 +20,7 @@ const MyOrders = () => {
   const cancelOrder = async (orderId) => {
     if (!window.confirm('Cancel this order?')) return;
     try {
-      await axios.put(`/api/orders/${orderId}/status`, { status: 'cancelled' });
+      await API.put(`/api/orders/${orderId}/status`, { status: 'cancelled' });
       setOrders(prev => prev.map(o => o._id === orderId ? { ...o, status: 'cancelled' } : o));
       toast.success('Order cancelled');
     } catch {

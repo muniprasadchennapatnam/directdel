@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+
+import API from "../api";
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 
@@ -17,7 +18,7 @@ const ProductDetail = () => {
   const [ordering, setOrdering] = useState(false);
 
   useEffect(() => {
-    axios.get(`/api/products/${id}`)
+    API.get(`/api/products/${id}`)
       .then(res => setProduct(res.data))
       .catch(() => toast.error('Product not found'))
       .finally(() => setLoading(false));
@@ -28,7 +29,7 @@ const ProductDetail = () => {
     if (!address.trim()) { toast.error('Please enter delivery address'); return; }
     setOrdering(true);
     try {
-      await axios.post('/api/orders', { productId: id, quantity: qty, deliveryAddress: address });
+      await API.post('/api/orders', { productId: id, quantity: qty, deliveryAddress: address });
       toast.success('Order placed successfully! 🎉');
       navigate('/my-orders');
     } catch (err) {

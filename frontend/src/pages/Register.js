@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import API from "../api";
 import toast from 'react-hot-toast';
 
 const Register = () => {
@@ -45,7 +45,7 @@ const Register = () => {
 
     setLoading(true);
     try {
-      const res = await axios.post('/api/auth/register', form);
+      const res = await API.post('/api/auth/register', form);
       toast.success('OTP sent! Please verify your account.');
       navigate('/verify-otp', { state: { userId: res.data.userId, otp: res.data.otp } });
     } catch (err) {
